@@ -1,0 +1,135 @@
+{
+  "version": "2027.01",
+  "standards_registry_version": "2027.01",
+  "risk_model_version": "2027.01",
+  "rule_set_version": "2027.01",
+  "recommendation_model_version": "2027.01",
+  "recommendations": {
+    "ML_DSA": {
+      "candidate": "ML-DSA-65",
+      "standards_status": "FIPS 204 final",
+      "purpose_match": "DIGITAL_SIGNATURE",
+      "library_support": "VERIFY_TARGET",
+      "protocol_support": "VERIFY_TARGET",
+      "compatibility_status": "CONDITIONAL",
+      "reason": "Standardized post-quantum signature candidate; target library, protocol, PKI, and client support must be verified.",
+      "confidence": 88
+    },
+    "SLH_DSA": {
+      "candidate": "SLH-DSA",
+      "standards_status": "FIPS 205 final",
+      "purpose_match": "DIGITAL_SIGNATURE",
+      "library_support": "VERIFY_TARGET",
+      "protocol_support": "VERIFY_TARGET",
+      "compatibility_status": "CONDITIONAL",
+      "reason": "Standardized hash-based signature alternative; signature size and ecosystem compatibility require validation.",
+      "confidence": 82
+    },
+    "ML_KEM_HYBRID": {
+      "candidate": "Hybrid ML-KEM + classical key establishment",
+      "standards_status": "ML-KEM is FIPS 203 final; hybrid construction is protocol-specific",
+      "purpose_match": "KEY_ESTABLISHMENT",
+      "library_support": "VERIFY_TARGET",
+      "protocol_support": "CONDITIONAL",
+      "compatibility_status": "CONDITIONAL",
+      "reason": "Preserves classical assurance during transition while adding post-quantum key establishment; protocol support must be confirmed.",
+      "confidence": 86
+    },
+    "KEM_DEM": {
+      "candidate": "ML-KEM + AES-256-GCM KEM-DEM",
+      "standards_status": "ML-KEM is FIPS 203 final; composition requires an approved KDF and AEAD profile",
+      "purpose_match": "PUBLIC_KEY_ENCRYPTION",
+      "library_support": "VERIFY_TARGET",
+      "protocol_support": "APPLICATION_DESIGN_REQUIRED",
+      "compatibility_status": "CONDITIONAL",
+      "reason": "RSA encryption must migrate to a KEM-DEM construction: a KEM-derived symmetric key plus authenticated encryption, not direct ML-KEM encryption.",
+      "confidence": 92
+    },
+    "PQC_CERT": {
+      "candidate": "PQ-capable X.509 signature migration",
+      "standards_status": "Algorithm standards final; certificate ecosystem profiles vary",
+      "purpose_match": "CERTIFICATE_AUTHENTICATION",
+      "library_support": "VERIFY_TARGET",
+      "protocol_support": "VERIFY_TLS_AND_PKI",
+      "compatibility_status": "CONDITIONAL",
+      "reason": "Certificate authentication requires coordinated X.509, CA, TLS, library, server, and client support.",
+      "confidence": 84
+    },
+    "PQC_CERT_SIGNATURE": {
+      "candidate": "PQ-capable X.509 / PKI signature migration",
+      "standards_status": "ML-DSA and SLH-DSA standards are final; X.509 ecosystem profiles vary",
+      "purpose_match": "CERTIFICATE_SIGNATURE",
+      "library_support": "VERIFY_CA_AND_PKI_TOOLING",
+      "protocol_support": "VERIFY_TLS_CLIENT_AND_SERVER",
+      "compatibility_status": "CONDITIONAL",
+      "reason": "Certificate-signature migration requires compatible CA tooling, TLS implementations, clients, certificate-size limits, and PKI operations; it is not an application-signature drop-in change.",
+      "confidence": 86
+    },
+    "AES_GCM": {
+      "candidate": "AES-256-GCM with a unique nonce per key",
+      "standards_status": "Standardized authenticated encryption",
+      "purpose_match": "SYMMETRIC_ENCRYPTION",
+      "library_support": "WIDELY_SUPPORTED",
+      "protocol_support": "APPLICATION_SPECIFIC",
+      "compatibility_status": "CONDITIONAL",
+      "reason": "Replaces ECB with authenticated encryption; nonce uniqueness and key-management requirements are mandatory.",
+      "confidence": 96
+    },
+    "SHA2": {
+      "candidate": "Policy-approved SHA-256/SHA-384/SHA-512",
+      "standards_status": "Standardized",
+      "purpose_match": "DATA_INTEGRITY",
+      "library_support": "WIDELY_SUPPORTED",
+      "protocol_support": "CONTEXT_DEPENDENT",
+      "compatibility_status": "CONDITIONAL",
+      "reason": "For standalone hashing, select a SHA-2 variant by policy; signature and certificate contexts require migration of the complete construction.",
+      "confidence": 92
+    },
+    "CNSA_ML_DSA": {
+      "candidate":"ML-DSA-87","standards_status":"STANDARDIZED","purpose_match":"DIGITAL_SIGNATURE","library_support":"VERIFY_TARGET","protocol_support":"VERIFY_TARGET","compatibility_status":"PROFILE_REQUIRED","reason":"CNSA 2.0 profile-specific signature parameter set; not a global default.","confidence":94,"standards_organization":"NSA/CNSA","standard_document":"CNSA 2.0","policy_status":"APPROVED_BY_PROFILE","benchmark_evidence":"NOT_MEASURED"
+    },
+    "CNSA_ML_KEM": {
+      "candidate":"ML-KEM-1024","standards_status":"STANDARDIZED","purpose_match":"KEY_ESTABLISHMENT","library_support":"VERIFY_TARGET","protocol_support":"VERIFY_TARGET","compatibility_status":"PROFILE_REQUIRED","reason":"CNSA 2.0 profile-specific key-establishment parameter set; not a global default.","confidence":94,"standards_organization":"NSA/CNSA","standard_document":"CNSA 2.0","policy_status":"APPROVED_BY_PROFILE","benchmark_evidence":"NOT_MEASURED"
+    }
+  },
+  "algorithms": {
+    "RSA": {"quantum_status":"QUANTUM_VULNERABLE","classical_status":"ACCEPTABLE_WITH_POLICY","risk_family":"QUANTUM_MIGRATION","attack":"SHOR","technical_exposure":100,"finding":true,"why_flagged":"RSA security relies on integer factorization, which is vulnerable to a sufficiently capable quantum computer.","migration":{"DIGITAL_SIGNATURE":["ML_DSA","SLH_DSA"],"KEY_ESTABLISHMENT":["ML_KEM_HYBRID"],"TLS_KEY_ESTABLISHMENT":["ML_KEM_HYBRID"],"PUBLIC_KEY_ENCRYPTION":["KEM_DEM"],"CERTIFICATE_AUTHENTICATION":["PQC_CERT"],"CERTIFICATE_SIGNATURE":["PQC_CERT_SIGNATURE"]}},
+    "RSA-1024": {"quantum_status":"QUANTUM_VULNERABLE","classical_status":"INSECURE_KEY_SIZE","risk_family":"MIXED_CLASSICAL_QUANTUM","attack":"SHOR_AND_CLASSICAL_KEY_SIZE","technical_exposure":100,"finding":true,"risk_type":"CLASSICAL_AND_QUANTUM_WEAKNESS","why_flagged":"RSA-1024 has inadequate classical security today and is also vulnerable to Shor's algorithm.","migration":{"DIGITAL_SIGNATURE":["ML_DSA","SLH_DSA"],"KEY_ESTABLISHMENT":["ML_KEM_HYBRID"],"PUBLIC_KEY_ENCRYPTION":["KEM_DEM"]}},
+    "RSA-PKCS1-v1_5": {"quantum_status":"QUANTUM_VULNERABLE","classical_status":"LEGACY_PADDING_CONDITIONAL","risk_family":"MIXED_CLASSICAL_QUANTUM","attack":"SHOR_AND_LEGACY_PADDING","technical_exposure":100,"finding":true,"why_flagged":"RSA is quantum-vulnerable; PKCS#1 v1.5 encryption is legacy padding whose deployment-specific oracle exposure must be assessed without assuming immediate exploitability.","migration":{"PUBLIC_KEY_ENCRYPTION":["KEM_DEM"]}},
+    "ECDSA": {"quantum_status":"QUANTUM_VULNERABLE","classical_status":"ACCEPTABLE_WITH_POLICY","risk_family":"QUANTUM_MIGRATION","attack":"SHOR","technical_exposure":100,"finding":true,"why_flagged":"ECDSA relies on the elliptic-curve discrete logarithm problem, which is vulnerable to Shor's algorithm.","migration":{"DIGITAL_SIGNATURE":["ML_DSA","SLH_DSA"],"CERTIFICATE_AUTHENTICATION":["PQC_CERT"]}},
+    "ECDH": {"quantum_status":"QUANTUM_VULNERABLE","classical_status":"ACCEPTABLE_WITH_POLICY","risk_family":"QUANTUM_MIGRATION","attack":"SHOR","technical_exposure":100,"finding":true,"migration":{"KEY_ESTABLISHMENT":["ML_KEM_HYBRID"],"TLS_KEY_ESTABLISHMENT":["ML_KEM_HYBRID"]}},
+    "X25519": {"quantum_status":"QUANTUM_VULNERABLE","classical_status":"ACCEPTABLE","risk_family":"QUANTUM_MIGRATION","attack":"SHOR","technical_exposure":100,"finding":true,"migration":{"KEY_ESTABLISHMENT":["ML_KEM_HYBRID"],"TLS_KEY_ESTABLISHMENT":["ML_KEM_HYBRID"]}},
+    "DH": {"quantum_status":"QUANTUM_VULNERABLE","classical_status":"POLICY_DEPENDENT","risk_family":"QUANTUM_MIGRATION","attack":"SHOR","technical_exposure":100,"finding":true,"migration":{"KEY_ESTABLISHMENT":["ML_KEM_HYBRID"],"TLS_KEY_ESTABLISHMENT":["ML_KEM_HYBRID"]}},
+    "AES": {"quantum_status":"QUANTUM_AFFECTED","classical_status":"POLICY_DEPENDENT","risk_family":"INVENTORY_ONLY","attack":"GROVER","technical_exposure":0,"finding":false,"migration":{}},
+    "AES-GCM": {"quantum_status":"QUANTUM_AFFECTED","classical_status":"ACCEPTABLE_AEAD","risk_family":"INVENTORY_ONLY","attack":"GROVER","technical_exposure":0,"finding":false,"migration":{}},
+    "AES-256-GCM": {"quantum_status":"QUANTUM_AFFECTED","classical_status":"ACCEPTABLE_AEAD","risk_family":"INVENTORY_ONLY","attack":"GROVER","technical_exposure":0,"finding":false,"migration":{}},
+    "AES-ECB": {"quantum_status":"QUANTUM_AFFECTED","classical_status":"INSECURE_MODE","risk_family":"CLASSICAL_WEAKNESS","attack":"CLASSICAL_MODE_WEAKNESS","technical_exposure":90,"finding":true,"risk_type":"CLASSICAL_CRYPTOGRAPHIC_WEAKNESS","why_flagged":"ECB deterministically exposes plaintext block patterns and provides no authentication; AES itself is not broken.","migration":{"SYMMETRIC_ENCRYPTION":["AES_GCM"]}},
+    "SHA": {"quantum_status":"QUANTUM_AFFECTED","classical_status":"POLICY_DEPENDENT","risk_family":"INVENTORY_ONLY","attack":"GROVER","technical_exposure":0,"finding":false,"migration":{}},
+    "SHA-256": {"quantum_status":"QUANTUM_AFFECTED","classical_status":"ACCEPTABLE","risk_family":"INVENTORY_ONLY","attack":"GROVER","technical_exposure":0,"finding":false,"migration":{}},
+    "SHA-1": {"quantum_status":"QUANTUM_AFFECTED","classical_status":"DEPRECATED_COLLISION_BROKEN","risk_family":"CLASSICAL_WEAKNESS","attack":"CLASSICAL_COLLISION","technical_exposure":85,"finding":true,"risk_type":"DEPRECATED_CLASSICAL_WEAKNESS","why_flagged":"SHA-1 has practical collision attacks and is deprecated for collision-resistance-dependent uses.","migration":{"DATA_INTEGRITY":["SHA2"],"HASHING":["SHA2"]}},
+    "MD5": {"quantum_status":"QUANTUM_AFFECTED","classical_status":"DEPRECATED_COLLISION_BROKEN","risk_family":"CLASSICAL_WEAKNESS","attack":"CLASSICAL_COLLISION","technical_exposure":100,"finding":true,"risk_type":"DEPRECATED_CLASSICAL_WEAKNESS","migration":{"DATA_INTEGRITY":["SHA2"],"HASHING":["SHA2"]}},
+    "ML-KEM": {"quantum_status":"POST_QUANTUM","classical_status":"STANDARDIZED","risk_family":"INVENTORY_ONLY","attack":null,"technical_exposure":0,"finding":false,"standards_status":"STANDARDIZED","standard":"NIST FIPS 203","migration":{}},
+    "ML-DSA": {"quantum_status":"POST_QUANTUM","classical_status":"STANDARDIZED","risk_family":"INVENTORY_ONLY","attack":null,"technical_exposure":0,"finding":false,"standards_status":"STANDARDIZED","standard":"NIST FIPS 204","migration":{}},
+    "SLH-DSA": {"quantum_status":"POST_QUANTUM","classical_status":"STANDARDIZED","risk_family":"INVENTORY_ONLY","attack":null,"technical_exposure":0,"finding":false,"standards_status":"STANDARDIZED","standard":"NIST FIPS 205","migration":{}},
+    "FN-DSA": {"quantum_status":"POST_QUANTUM","classical_status":"IN_DEVELOPMENT","risk_family":"INVENTORY_ONLY","attack":null,"technical_exposure":0,"finding":false,"standards_status":"IN_DEVELOPMENT","standard":"NIST FIPS 206 (in development)","migration":{}},
+    "HQC": {"quantum_status":"POST_QUANTUM","classical_status":"SELECTED_FOR_STANDARDIZATION","risk_family":"INVENTORY_ONLY","attack":null,"technical_exposure":0,"finding":false,"standards_status":"SELECTED_FOR_STANDARDIZATION","migration":{}},
+    "ASCON": {"quantum_status":"POST_QUANTUM","classical_status":"STANDARDIZED","risk_family":"INVENTORY_ONLY","attack":null,"technical_exposure":0,"finding":false,"standards_status":"STANDARDIZED","standard":"NIST SP 800-232","migration":{}},
+    "HYBRID_TLS": {"quantum_status":"TRANSITIONAL","classical_status":"PROTOCOL_DEPENDENT","risk_family":"INVENTORY_ONLY","attack":null,"technical_exposure":0,"finding":false,"migration":{}},
+    "TLS_CIPHER_SUITE": {"quantum_status":"UNKNOWN","classical_status":"PROTOCOL_DEPENDENT","risk_family":"INVENTORY_ONLY","attack":null,"technical_exposure":0,"finding":false,"migration":{}}
+  },
+  "standards_registry": [
+    {"algorithm_id":"ML-KEM","organization":"NIST","document":"FIPS 203","status":"STANDARDIZED","profile":"GENERAL_NIST_PQC","security_function":"KEY_ESTABLISHMENT","knowledge_version":"2027.01","reference":"local:nist/fips-203"},
+    {"algorithm_id":"ML-DSA","organization":"NIST","document":"FIPS 204","status":"STANDARDIZED","profile":"GENERAL_NIST_PQC","security_function":"DIGITAL_SIGNATURE","knowledge_version":"2027.01","reference":"local:nist/fips-204"},
+    {"algorithm_id":"SLH-DSA","organization":"NIST","document":"FIPS 205","status":"STANDARDIZED","profile":"GENERAL_NIST_PQC","security_function":"DIGITAL_SIGNATURE","knowledge_version":"2027.01","reference":"local:nist/fips-205"},
+    {"algorithm_id":"ASCON","organization":"NIST","document":"SP 800-232","status":"STANDARDIZED","profile":"CONSTRAINED_DEVICE","security_function":"LIGHTWEIGHT_CRYPTOGRAPHY","knowledge_version":"2027.01","reference":"local:nist/sp-800-232"},
+    {"algorithm_id":"FN-DSA","organization":"NIST","document":"FIPS 206","status":"DRAFT_STANDARD","profile":"FUTURE_CANDIDATE","security_function":"DIGITAL_SIGNATURE","knowledge_version":"2027.01","reference":"local:nist/fips-206-development"},
+    {"algorithm_id":"HQC","organization":"NIST","document":"PQC additional KEM selection","status":"SELECTED_FOR_STANDARDIZATION","profile":"CRYPTO_DIVERSITY","security_function":"KEY_ESTABLISHMENT","knowledge_version":"2027.01","reference":"local:nist/hqc-selection"}
+  ],
+  "policy_profiles": {
+    "GENERAL_NIST_PQC":{"organization":"NIST","preferred":{"KEY_ESTABLISHMENT":["ML-KEM"],"DIGITAL_SIGNATURE":["ML-DSA","SLH-DSA"]}},
+    "CNSA_2_0":{"organization":"NSA/CNSA","profile_status":"APPROVED_BY_PROFILE","required":["ML-KEM-1024","ML-DSA-87","AES-256-GCM","SHA-384","SHA-512"],"recommendation_keys":{"DIGITAL_SIGNATURE":["CNSA_ML_DSA"],"KEY_ESTABLISHMENT":["CNSA_ML_KEM"],"TLS_KEY_ESTABLISHMENT":["CNSA_ML_KEM"]}},
+    "BSI_HIGH_SECURITY":{"organization":"BSI","profile_status":"PROFILE_SPECIFIC","hybrid_required":true,"candidates":["FrodoKEM","Classic McEliece"]},
+    "CUSTOM_ENTERPRISE":{"organization":"ENTERPRISE","profile_status":"CUSTOM"}
+  },
+  "supported_organizations":["NIST","IETF","NSA/CNSA","ETSI","BSI","ISO/IEC","ANSSI","NCSC"]
+}

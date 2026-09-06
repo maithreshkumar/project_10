@@ -1,0 +1,44 @@
+[project]
+name = "qrypta"
+version = "0.1.0"
+description = "Enterprise cryptographic discovery and PQC migration analysis platform"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.116,<1",
+  "uvicorn[standard]>=0.35,<1",
+  "pydantic-settings>=2.10,<3",
+  "sqlalchemy[asyncio]>=2.0.41,<3",
+  "asyncmy>=0.2.10,<1",
+  "pymysql>=1.1,<2",
+  "alembic>=1.16,<2",
+  "celery[redis]>=5.5,<6",
+  "redis>=6.2,<7",
+  "minio>=7.2,<8",
+  "python-multipart>=0.0.20,<1",
+  "cryptography>=45,<46",
+  "tree-sitter-language-pack>=0.9,<1",
+  "pyyaml>=6.0.2,<7",
+  "defusedxml>=0.7.1,<1",
+  "argon2-cffi>=25,<26",
+  "pyjwt[crypto]>=2.10,<3",
+  "httpx>=0.28,<1",
+]
+
+[project.optional-dependencies]
+binary = ["lief>=0.16,<1", "pyjks>=20,<21"]
+dev = ["pytest>=8.4,<9", "pytest-asyncio>=1.0,<2", "ruff>=0.12,<1", "mypy>=1.16,<2"]
+
+[project.scripts]
+qrypta = "qrypta.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

@@ -1,0 +1,6 @@
+{
+  "debugPortAddress": "127.0.0.1:63662",
+  "defaultEntrypointService": "core:user:__vite_proxy_worker__",
+  "userWorkerService": "core:user:sites-project",
+  "instanceId": "b37bb99d-5f79-433b-ac73-38cdaa06ba3f"
+}
