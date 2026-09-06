@@ -90,5 +90,3 @@ backend/qrypta/worker.py   Celery scan orchestration
 backend/tests/             Security and semantic correctness tests
 docs/IMPLEMENTATION_MAP.md Scope and next slices
 ```
-
-The current implementation is a secure foundation, not a claim that every finalized Group 1–10 capability is already production complete. The remaining work is tracked explicitly in the implementation map.
